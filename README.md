@@ -50,11 +50,11 @@ Without --base, the example reports two problems. The baseline comparison ignore
     variables "/account/hello" expected ["name"] got ["nombre"]
     1 reported, 1 pre-existing ignored
 
-Run node cli.js examples/en.json examples/fixed.json to see a clean result. Exit codes are 0 for clean, 1 for findings and 2 for input errors. Use --json for machine-readable results. To check a pull request, supply the current source and translation followed by --base and both files from the parent revision. Pass the same source twice only if unchanged.
+Run node cli.js examples/en.json examples/fixed.json to see a clean result. Exit codes are 0 for clean, 1 for findings and 2 for input errors. Use --json for machine-readable results or --markdown for a Markdown CI report. --json and --markdown are separate output formats; do not combine them. To check a pull request, supply the current source and translation followed by --base and both files from the parent revision. Pass the same source twice only if unchanged.
 
 ## Usage
 
-    node cli.js SOURCE TARGET [--base OLD_SOURCE OLD_TARGET] [--single] [--json]
+    node cli.js SOURCE TARGET [--base OLD_SOURCE OLD_TARGET] [--single] [--json|--markdown]
 
 Default syntax is {{name}}. Use --single for {name} or {0}. Both sides must use the same syntax. For a browser-only demo, open docs/index.html directly. Run node --test for the suite and node scripts/build.js after editing the demo or comparison logic.
 
