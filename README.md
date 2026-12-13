@@ -56,13 +56,13 @@ Run node cli.js examples/en.json examples/fixed.json to see a clean result. Exit
 
     node cli.js SOURCE TARGET [--base OLD_SOURCE OLD_TARGET] [--single] [--json]
 
-Default syntax is {{name}}. Use --single for {name} or {0}. Both sides must use the same syntax. For a browser-only demo, open docs/index.html directly. Run node --test for the suite and node scripts/build.js after editing the demo or comparison logic.
+Supported subset, double braces: `{{name}}`, spaced `{{ name }}`, dotted and dashed names (`{{user.name}}`, `{{first-name}}`), repeats, and a formatter after a comma (`{{amount, currency}}`). The name is everything before the comma. Use --single for {name} or {0} with the same rules. Both sides must use the same syntax. For a browser-only demo, open docs/index.html directly. Run node --test for the suite and node scripts/build.js after editing the demo or comparison logic.
 
 ## Scope
 
 Accepts nested JSON objects with string leaves. Paths use JSON Pointer. Checks missing and extra keys, object/string mismatches, blank translations and simple variables including repetitions. A missing subtree gets one finding. Baselines match by path, code and, for variable issues, expected and actual names. Changes within an already missing subtree remain suppressed.
 
-No arrays, ICU plural rules, formatters, duplicate-key detection or linguistic review. Language-specific keys may generate false positives. Run a full comparison before adopting a baseline.
+No arrays, ICU plural rules, duplicate-key detection or linguistic review. A formatter argument is read for the variable name only: `{{amount, currency}}` is the name `amount`, and a change from `currency` to `number` is not a finding, because the format is not compared. Language-specific keys may generate false positives. Run a full comparison before adopting a baseline.
 
 ## En español
 

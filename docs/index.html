@@ -31,9 +31,9 @@ const pointer = (parent,key) => parent + '/' + key.replaceAll('~','~0').replaceA
 
 function tokens(message, syntax) {
   if (syntax === 'single') {
-    return Array.from(message.matchAll(/(?<!\{)\{([\p{L}_0-9][\p{L}\p{N}_.-]*)\}(?!\})/gu), match => match[1]).sort()
+    return Array.from(message.matchAll(/(?<!\{)\{([\p{L}_0-9][\p{L}\p{N}_.-]*)\s*(?:,\s*[^{}]*?)?\}(?!\})/gu), match => match[1]).sort()
   }
-  return Array.from(message.matchAll(/(?<!\{)\{\{\s*([\p{L}_][\p{L}\p{N}_.-]*)\s*\}\}(?!\})/gu), match => match[1]).sort()
+  return Array.from(message.matchAll(/(?<!\{)\{\{\s*([\p{L}_][\p{L}\p{N}_.-]*)\s*(?:,\s*[^{}]*?)?\}\}(?!\})/gu), match => match[1]).sort()
 }
 
 function compare(source, translation, syntax = 'double') {
