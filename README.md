@@ -56,11 +56,11 @@ Run node cli.js examples/en.json examples/fixed.json to see a clean result. Exit
 
     node cli.js SOURCE TARGET [--base OLD_SOURCE OLD_TARGET] [--single] [--json]
 
-Default syntax is {{name}}. Use --single for {name} or {0}. Both sides must use the same syntax. For a browser-only demo, open docs/index.html directly. Run node --test for the suite and node scripts/build.js after editing the demo or comparison logic.
+Default syntax is {{name}}. A formatted i18next variable, `{{name, format}}` or `{{name, format, ::skeleton}}`, counts by its name only: `{{amount, currency}}` names `amount`, so dropping the whole token reports a missing name and swapping `currency` for `number` reports nothing. Whitespace around the name and before the comma is free. Use --single for {name} or {0}; single-brace mode is unchanged and does not read formatters. Both sides must use the same syntax. For a browser-only demo, open docs/index.html directly. Run node --test for the suite and node scripts/build.js after editing the demo or comparison logic.
 
 ## Scope
 
-Accepts nested JSON objects with string leaves. Paths use JSON Pointer. Checks missing and extra keys, object/string mismatches, blank translations and simple variables including repetitions. A missing subtree gets one finding. Baselines match by path, code and, for variable issues, expected and actual names. Changes within an already missing subtree remain suppressed.
+Accepts nested JSON objects with string leaves. Paths use JSON Pointer. Checks missing and extra keys, object/string mismatches, blank translations and simple variables including repetitions. In double-brace mode a variable is `{{name}}` or `{{name, format[, ...]}}`: the name must start with a letter or `_`, can hold letters, digits, `_`, `.` and `-`, and the formatter text after the first comma is ignored. A missing subtree gets one finding. Baselines match by path, code and, for variable issues, expected and actual names. Changes within an already missing subtree remain suppressed.
 
 No arrays, ICU plural rules, formatters, duplicate-key detection or linguistic review. Language-specific keys may generate false positives. Run a full comparison before adopting a baseline.
 

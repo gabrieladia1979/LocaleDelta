@@ -12,7 +12,10 @@ function tokens(message, syntax) {
   if (syntax === 'single') {
     return Array.from(message.matchAll(/(?<!\{)\{([\p{L}_0-9][\p{L}\p{N}_.-]*)\}(?!\})/gu), match => match[1]).sort()
   }
-  return Array.from(message.matchAll(/(?<!\{)\{\{\s*([\p{L}_][\p{L}\p{N}_.-]*)\s*\}\}(?!\})/gu), match => match[1]).sort()
+  // i18next writes a formatted variable as {{name, format, ...}}. Only the name
+  // is a variable: dropping the whole token is a missing name, and a different
+  // format is not a different name.
+  return Array.from(message.matchAll(/(?<!\{)\{\{\s*([\p{L}_][\p{L}\p{N}_.-]*)\s*(?:,[^{}]*)?\}\}(?!\})/gu), match => match[1]).sort()
 }
 
 export function compare(source, translation, syntax = 'double') {
