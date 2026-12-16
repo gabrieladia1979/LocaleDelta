@@ -50,3 +50,10 @@ test('syntax isolation',()=>{
 test('CLI baseline uses selected syntax',()=>{
   assert.equal(cli('examples/previous.json','--base','examples/en.json','examples/previous.json','--single').status,0)
 })
+test('formatted i18next variables are compared by name',()=>{
+  assert.deepEqual(compare({a:'{{amount, currency}}'},{a:'{{amount, number}}'}),[])
+  assert.deepEqual(compare({a:'{{ amount , currency }}'},{a:'{{amount}}'}),[])
+  assert.deepEqual(compare({a:'{{amount, currency}}'},{a:'Total'})[0].expected,['amount'])
+  assert.deepEqual(compare({a:'{{amount}} {{amount, percent}}'},{a:'{{amount}}'})[0].expected,['amount','amount'])
+  assert.deepEqual(compare({a:'{amount, currency}'},{a:'Total'},'single')[0].expected,['amount'])
+})
