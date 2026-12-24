@@ -50,3 +50,14 @@ test('syntax isolation',()=>{
 test('CLI baseline uses selected syntax',()=>{
   assert.equal(cli('examples/previous.json','--base','examples/en.json','examples/previous.json','--single').status,0)
 })
+test('formatted i18next variables still count as names', () => {
+  // {{amount, currency}} names amount; dropping it is a missing variable, not clean output.
+  assert.deepEqual(compare({a:'Pay {{amount, currency}} now'},{a:'Pay now'}),
+    [{path:'/a',code:'variables',expected:['amount'],actual:[]}])
+  assert.deepEqual(compare({a:'{{ amount , currency }}'},{a:'{{amount}}'}),[])
+  assert.deepEqual(compare({a:'{{total, number, ::percent}} {{total}}'},{a:'{{total}}{{total}}'}),[])
+  // The formatter's own words are not names, and a change of formatter is not a change of names.
+  assert.deepEqual(compare({a:'{{amount, currency}}'},{a:'{{amount, number}}'}),[])
+  // Text that only looks like a variable stays text.
+  assert.deepEqual(compare({a:'Use {curly} words'},{a:'Use {curly} words'}),[])
+})
